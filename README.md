@@ -1,10 +1,13 @@
-# Domato / Tomato Food Delivery App
+Domato / Tomato Food Delivery App
+==================================
 
-Domato is a full-stack food ordering application. Customers can browse food items, create an account, manage a cart, place orders, pay through Razorpay, and track their orders. Administrators can add or remove menu items and update order status.
+This project is a full-stack food delivery app built with React and Spring Boot. Users can create an account, browse the menu, build a cart, place an order, pay through Razorpay, and check order progress. Admin users manage food items and update orders.
 
-## Features
+Features
+--------
 
-### Customer features
+Customer features
+~~~~~~~~~~~~~~~~~
 
 - Register and log in
 - Browse food items by category
@@ -15,7 +18,8 @@ Domato is a full-stack food ordering application. Customers can browse food item
 - View order history and current order status
 - Log out and clear the browser session
 
-### Admin features
+Admin features
+~~~~~~~~~~~~~~
 
 - Role-based admin access
 - Add food items with an uploaded image
@@ -23,9 +27,11 @@ Domato is a full-stack food ordering application. Customers can browse food item
 - View all customer orders
 - Confirm, prepare, deliver, or cancel an order
 
-## Technology stack
+Technology stack
+----------------
 
-### Frontend
+Frontend
+~~~~~~~~
 
 - React 19
 - Vite
@@ -34,7 +40,8 @@ Domato is a full-stack food ordering application. Customers can browse food item
 - React Toastify
 - Plain CSS
 
-### Backend
+Backend
+~~~~~~~
 
 - Java
 - Spring Boot
@@ -47,39 +54,41 @@ Domato is a full-stack food ordering application. Customers can browse food item
 - ModelMapper
 - Lombok
 
-## Project structure
+Project structure
+-----------------
 
 ```text
 Tomato_Food_Delivery_App/
 |-- README.md
 |-- BackEnd/
 |   |-- src/main/java/com/project_domato/
-|   |   |-- config/          # Startup data and web configuration
-|   |   |-- controller/      # REST API endpoints
-|   |   |-- dtos/            # API request/response objects
-|   |   |-- Entities/        # JPA database entities
-|   |   |-- enums/           # Roles, categories, order and payment statuses
-|   |   |-- exception/       # Application exceptions
-|   |   |-- repositories/    # Database access interfaces
-|   |   |-- security/        # JWT and Spring Security configuration
-|   |   |-- serviceImpls/    # Business logic implementations
-|   |   `-- services/        # Business logic interfaces
+|   |   |-- config/          => Startup data and web configuration
+|   |   |-- controller/      => REST API endpoints
+|   |   |-- dtos/            => API request/response objects
+|   |   |-- Entities/        => JPA database entities
+|   |   |-- enums/           => Roles, categories, order and payment statuses
+|   |   |-- exception/       => Application exceptions
+|   |   |-- repositories/    => Database access interfaces
+|   |   |-- security/        => JWT and Spring Security configuration
+|   |   |-- serviceImpls/    => Business logic implementations
+|   |   `-- services/        => Business logic interfaces
 |   |-- src/main/resources/
 |   |   `-- application.properties
-|   `-- uploads/             # Uploaded food images
+|   `-- uploads/             => Uploaded food images
 `-- FrontEnd/
     |-- public/
     `-- src/
-        |-- Components/      # Shared UI and application context
-        |-- Pages/           # Customer pages
-        |-- admin/           # Admin layout and pages
-        |-- assets/          # Images and static assets
-        |-- utils/           # Category mapping and helpers
-        |-- api.jsx          # Axios API configuration
-        `-- App.jsx          # Customer and admin routes
+        |-- Components/      => Shared UI and application context
+        |-- Pages/           => Customer pages
+        |-- admin/           => Admin layout and pages
+        |-- assets/          => Images and static assets
+        |-- utils/           => Category mapping and helpers
+        |-- api.jsx          => Axios API configuration
+        `-- App.jsx          => Customer and admin routes
 ```
 
-## How the application works
+How the application works
+-------------------------
 
 1. The React frontend calls the Spring Boot REST API.
 2. Spring Security protects API operations using JWT authentication.
@@ -93,7 +102,8 @@ Tomato_Food_Delivery_App/
 8. After successful payment verification, the payment is marked successful, the order is placed, and an order email is sent.
 9. Failed or dismissed payments mark the payment as failed and the order as cancelled.
 
-## Prerequisites
+Prerequisites
+-------------
 
 Install the following before running the project:
 
@@ -104,7 +114,8 @@ Install the following before running the project:
 - A Razorpay account if payment testing is required
 - An SMTP mail account if order email delivery is required
 
-## Configuration
+Configuration
+-------------
 
 Configuration is read from `BackEnd/src/main/resources/application.properties`.
 
@@ -112,17 +123,18 @@ Before running the project, configure the following locally:
 
 | Configuration area | Required settings |
 |---|---|
-| Database | JDBC URL, database username, and database password |
-| JWT | JWT secret and token expiration |
+| Database | Connection URL and database credentials |
+| JWT | Signing secret and token expiration |
 | File uploads | Upload directory |
-| Razorpay | Razorpay key and Razorpay secret |
-| Email | SMTP host, port, username, password, authentication, and TLS settings |
+| Payment | Payment provider key and secret |
+| Email | SMTP connection and authentication settings |
 
-Do not commit real database passwords, SMTP passwords, JWT secrets, or Razorpay credentials. For a shared or production setup, keep these values in environment variables or a secret manager and rotate them if they have already been committed.
+Keep real credentials out of this README and source files. Use environment variables or a secret manager for local and production values. Rotate any secret that has previously been committed to Git.
 
 The frontend currently uses `http://localhost:8080` as the backend URL and allows the local Vite URL for CORS.
 
-## Database setup
+Database setup
+--------------
 
 1. Start MySQL.
 2. Create a database for the application.
@@ -135,9 +147,10 @@ On startup, the backend also initializes:
 - User roles
 - An initial admin account
 
-Change or remove seeded credentials before deploying the application.
+Before deploying, change or disable the seeded admin account and do not publish its login details.
 
-## Run the backend
+Run the backend
+---------------
 
 From the project root:
 
@@ -154,7 +167,8 @@ http://localhost:8080
 
 Uploaded food images are served from the `/uploads` path.
 
-## Run the frontend
+Run the frontend
+----------------
 
 Open a second terminal:
 
@@ -170,7 +184,8 @@ Vite normally opens the application at:
 http://localhost:5173
 ```
 
-## Main frontend routes
+Main frontend routes
+--------------------
 
 | Route | Access | Purpose |
 |---|---|---|
@@ -185,11 +200,13 @@ http://localhost:5173
 
 The frontend stores the JWT and the logged-in user in browser `localStorage`. Axios adds the JWT to every API request.
 
-## REST API overview
+REST API overview
+-----------------
 
 All endpoints are prefixed from `http://localhost:8080`.
 
-### Authentication and users
+Authentication and users
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -200,7 +217,8 @@ All endpoints are prefixed from `http://localhost:8080`.
 | `GET` | `/users/get_user/{email}` | Find a user by email; admin only |
 | `DELETE` | `/users/del_user/{email}` | Delete a user; admin only |
 
-### Food and categories
+Food and categories
+~~~~~~~~~~~~~~~~~~~
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -226,7 +244,8 @@ Food categories include:
 
 The backend category enum names are internal values; the frontend category mapping converts them for display and API requests.
 
-### Cart
+Cart
+~~~~
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -237,7 +256,8 @@ The backend category enum names are internal values; the frontend category mappi
 | `DELETE` | `/cart/clr_cart/{cartId}` | Clear a cart |
 | `DELETE` | `/cart/del_cart/{cartId}` | Delete a cart |
 
-### Orders
+Orders
+~~~~~~
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -260,7 +280,8 @@ Order statuses:
 - `DELIVERED`
 - `CANCELLED`
 
-### Payments
+Payments
+~~~~~~~~
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -278,7 +299,8 @@ Payment statuses:
 - `FAILED`
 - `REFUNDED`
 
-## Main database models
+Main database models
+---------------------
 
 - `User`: account name, email, password, phone number, and role
 - `Role`: user role
@@ -291,7 +313,8 @@ Payment statuses:
 - `OrderItems`: food snapshot, quantity, and price for an order
 - `Payment`: order, amount, method, status, Razorpay IDs, and payment date
 
-## Security behavior
+Security behavior
+-----------------
 
 - Registration and login are public.
 - JWT is required for protected endpoints.
@@ -304,7 +327,8 @@ Payment statuses:
 
 For production, add stricter CORS settings, HTTPS, password rules, centralized error handling, stronger authorization checks, and secure environment-based configuration.
 
-## Typical user flow
+Typical user flow
+-----------------
 
 1. Register or log in.
 2. Open the home page.
@@ -316,7 +340,8 @@ For production, add stricter CORS settings, HTTPS, password rules, centralized e
 8. Complete Razorpay payment.
 9. View the order under **My Orders**.
 
-## Typical admin flow
+Typical admin flow
+------------------
 
 1. Log in with an account that has the admin role.
 2. Open `/admin/add`.
@@ -324,7 +349,8 @@ For production, add stricter CORS settings, HTTPS, password rules, centralized e
 4. Open `/admin/list` to review or delete menu items.
 5. Open `/admin/orders` to confirm, prepare, deliver, or cancel orders.
 
-## Build and test
+Build and test
+--------------
 
 Build the frontend:
 
@@ -352,7 +378,8 @@ Build the backend package:
 .\mvnw.cmd clean package
 ```
 
-## Security reminder
+Security reminder
+-----------------
 
 Before publishing or sharing this repository:
 
